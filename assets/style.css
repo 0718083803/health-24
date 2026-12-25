@@ -1,4 +1,5 @@
-/* Health 24 Medical Center concept. Idea: a clock that never closes, on a road sign. */
+/* Health 24 Medical Center concept. Idea: a clock that never closes, on a road sign.
+   Sizes that grow with the screen are written max(smallest, min(growing, largest)). It equals the newer short form, which iPhones before iOS 13.4 ignore. */
 @font-face{font-family:"Sofia Sans Extra Condensed";src:url(fonts/sofia-sans-extra-condensed-latin-wght-normal.woff2) format("woff2");font-weight:1 1000;font-display:swap}
 @font-face{font-family:"Overpass";src:url(fonts/overpass-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
 
@@ -12,21 +13,21 @@
 }
 *,*::before,*::after{box-sizing:border-box}
 [hidden]{display:none!important}
-html{overflow-x:clip;scroll-behavior:smooth;scroll-padding:110px 0 72px;-webkit-text-size-adjust:100%}
+html{overflow-x:hidden;overflow-x:clip;scroll-behavior:smooth;scroll-padding:110px 0 72px;-webkit-text-size-adjust:100%}
 body{margin:0;overflow-x:clip;background:var(--white);color:var(--ink);font:400 1.0625rem/1.55 var(--body);padding-top:var(--bar)}
 h1,h2,h3{font-family:var(--head);font-weight:800;line-height:.98;margin:0;text-wrap:balance;overflow-wrap:break-word;min-width:0}
-h2,.h2{font-size:clamp(2.6rem,1.8rem + 3.4vw,4.75rem)}
-h3,.h3{font-size:clamp(1.9rem,1.6rem + 1.1vw,2.5rem)}
+h2,.h2{font-size:max(2.6rem,min(1.8rem + 3.4vw,4.75rem))}
+h3,.h3{font-size:max(1.9rem,min(1.6rem + 1.1vw,2.5rem))}
 p{margin:0;text-wrap:pretty}
 .tbc{padding-bottom:1px;border-bottom:2px dotted}
 ul,ol{margin:0;padding:0;list-style:none}
 fieldset{border:0;margin:0;padding:0;min-width:0}
-.wrap{width:min(1160px,100% - 40px);margin-inline:auto}
+.wrap{width:min(1160px,100% - 40px);margin-left:auto;margin-right:auto}
 .skip{position:absolute;left:12px;top:-90px;z-index:30;background:var(--white);color:var(--ink);padding:12px 16px}
 .skip:focus{top:40px}
 :focus-visible{outline:3px solid var(--yellow);outline-offset:3px;box-shadow:0 0 0 3px var(--ink)}
 
-.concept{position:fixed;top:0;right:0;bottom:auto;left:0;z-index:20;height:var(--bar);padding:5px 8px;background:var(--yellow);color:var(--ink);font-size:clamp(.6875rem,3.45vw,.8125rem);line-height:21px;text-align:center;white-space:nowrap}
+.concept{position:fixed;top:0;right:0;bottom:auto;left:0;z-index:20;height:var(--bar);padding:5px 8px;background:var(--yellow);color:var(--ink);font-size:max(.6875rem,min(3.45vw,.8125rem));line-height:21px;text-align:center;white-space:nowrap}
 
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 22px 9px;border:3px solid transparent;border-radius:6px;font:800 1.125rem/1.15 var(--body);text-decoration:none;cursor:pointer;transition:background-color .15s ease-out,transform .15s ease-out}
 .btn:active{transform:scale(.97)}
@@ -41,12 +42,12 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
 .head__name{font:800 1.75rem/1 var(--head);text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
 .head nav{display:none;gap:6px}
 .head nav a{display:inline-flex;align-items:center;min-height:44px;padding:4px 14px 0;font-weight:700;text-underline-offset:6px;text-decoration-thickness:3px}
-.head nav a:not(:hover,[aria-current]){text-decoration:none}
+.head nav a:not(:hover):not([aria-current]){text-decoration:none}
 
 /* The clock */
 .clock{background:var(--blue);color:var(--white)}
-.clock__grid{display:grid;gap:24px;padding-block:18px 32px}
-.clock h1{font-size:clamp(4rem,2.4rem + 7vw,7.6rem);line-height:.86;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.clock__grid{display:grid;gap:24px;padding-top:18px;padding-bottom:32px}
+.clock h1{font-size:max(4rem,min(2.4rem + 7vw,7.6rem));line-height:.86;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
 .clock h1 span{display:block}
 .clock__lead{margin-top:16px;font-size:1.1875rem;max-width:34ch}
 .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
@@ -77,21 +78,21 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
 .key--care{border-color:var(--ring-care)}.key--amb{border-color:var(--ring-amb)}.key--lab{border-color:var(--ring-lab)}.key--pharm{border-color:var(--ring-pharm)}
 .is-closed .key{border-width:2px}
 .clock__note{margin-top:8px;font-size:1rem;color:#dbe6fa}
-.strip{background:var(--red);font:800 clamp(1.9rem,1.4rem + 2vw,3rem)/1 var(--head);padding:14px 0 12px}
+.strip{background:var(--red);font:800 max(1.9rem,min(1.4rem + 2vw,3rem))/1 var(--head);padding:14px 0 12px}
 .strip .wrap{display:block}
 
 .fence{height:72px;background:url(fence.svg) repeat-x left top/340px 72px}
 
 /* Photo boards hung from a gantry */
-.services{background:var(--concrete);padding:clamp(56px,7vw,96px) 0}
+.services{background:var(--concrete);padding:max(56px,min(7vw,96px)) 0}
 .boards{position:relative;display:grid;gap:26px;margin-top:36px;padding-top:42px}
-.boards::before{content:"";position:absolute;top:0;right:-20px;bottom:auto;left:-20px;height:22px;background:repeating-linear-gradient(60deg,#8391a6 0 3px,transparent 3px 14px),#b7c1cf;border-block:4px solid #5d6b82}
+.boards::before{content:"";position:absolute;top:0;right:-20px;bottom:auto;left:-20px;height:22px;background:repeating-linear-gradient(60deg,#8391a6 0 3px,transparent 3px 14px),#b7c1cf;border-top:4px solid #5d6b82;border-bottom:4px solid #5d6b82}
 .board{position:relative}
-.board::before{content:"";position:absolute;top:-24px;left:34px;right:34px;height:24px;border-inline:8px solid #5d6b82}
+.board::before{content:"";position:absolute;top:-24px;left:34px;right:34px;height:24px;border-left:8px solid #5d6b82;border-right:8px solid #5d6b82}
 .board>*{display:grid;grid-template-rows:auto 1fr;height:100%;border-radius:12px;overflow:hidden;overflow:clip;color:var(--ink);text-decoration:none;background:var(--white)}
 .board img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
 .board__sign{display:block;margin:8px;padding:18px 18px 14px;border:4px solid var(--blue);border-radius:6px}
-.board strong{display:block;font:800 clamp(1.9rem,1.6rem + 1.1vw,2.5rem)/.98 var(--head);color:var(--blue)}
+.board strong{display:block;font:800 max(1.9rem,min(1.6rem + 1.1vw,2.5rem))/.98 var(--head);color:var(--blue)}
 .board strong+span{display:block;margin-top:8px;font-weight:700}
 .board--blue>*{background:var(--blue);color:var(--white)}
 .board--blue .board__sign{border-color:var(--white)}.board--blue strong{color:inherit}
@@ -103,32 +104,32 @@ a:hover .board__sign strong{text-decoration:underline;text-decoration-thickness:
 .plate{position:relative;border-radius:12px;padding:34px 32px 30px;outline:4px solid;outline-offset:-12px}
 .plate--blue{background:var(--blue);color:var(--white);outline-color:var(--white)}
 .plate--yellow{background:var(--yellow);outline-color:var(--ink)}
-.plate--yellow p{margin:12px 0 14px;font:900 clamp(5.4rem,11vw,9rem)/.8 var(--head);white-space:nowrap}
+.plate--yellow p{margin:12px 0 14px;font:900 max(5.4rem,min(11vw,9rem))/.8 var(--head);white-space:nowrap}
 
 /* What we offer */
 .offer{background:var(--deep);color:var(--white);padding:32px 0 26px}
-.offer h1{font-size:clamp(3.6rem,2.4rem + 5.6vw,7rem);line-height:.86}
+.offer h1{font-size:max(3.6rem,min(2.4rem + 5.6vw,7rem));line-height:.86}
 .offer__source{margin-top:14px;max-width:60ch;font-size:1.125rem}
 .jump{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:14px}
 .jump a{display:inline-flex;align-items:center;min-height:44px;color:inherit;font-weight:700;text-underline-offset:6px;text-decoration-thickness:2px}
-.any{background:linear-gradient(var(--deep) 120px,var(--white) 0);padding-bottom:clamp(48px,6vw,80px)}
+.any{background:linear-gradient(var(--deep) 120px,var(--white) 0);padding-bottom:max(48px,min(6vw,80px))}
 .any__grid{display:grid}
 .any img,.ahead img{display:block;width:100%;height:auto}
 .any .plate{margin:-46px 12px 0}
-.any li{font:800 clamp(1.7rem,1.4rem + 1vw,2.2rem)/1 var(--head);padding:13px 0 9px;border-top:2px solid #4a6fb3}
+.any li{font:800 max(1.7rem,min(1.4rem + 1vw,2.2rem))/1 var(--head);padding:13px 0 9px;border-top:2px solid #4a6fb3}
 .any ul{margin:16px 0 14px}
 .plate__note{margin-bottom:18px}
 .shelf{position:relative;background:var(--deeper)}
 .shelf>img{display:block;width:100%;height:auto}
 .shelf .plate{margin-top:-60px}
 .shelf .wrap{padding-bottom:32px}
-.ahead{padding:clamp(56px,7vw,96px) 0}
+.ahead{padding:max(56px,min(7vw,96px)) 0}
 .ahead__grid{display:grid;gap:36px;align-items:center}
 .ahead li{font-weight:700;font-size:1.1875rem;padding:12px 0 8px;border-top:2px solid var(--concrete)}
 .ahead ul{margin:20px 0 24px}
 
 /* Road strip */
-.gate{background:var(--white);padding:clamp(56px,7vw,96px) 0}
+.gate{background:var(--white);padding:max(56px,min(7vw,96px)) 0}
 .road{position:relative;margin-top:34px;display:grid;padding-left:58px}
 .road::before{content:"";position:absolute;left:0;top:0;bottom:0;width:36px;background:linear-gradient(var(--yellow) 0 55%,transparent 55%) center top/5px 42px repeat-y,#39414f}
 .road li{position:relative;padding:15px 0 13px}
@@ -138,10 +139,10 @@ a:hover .board__sign strong{text-decoration:underline;text-decoration-thickness:
 .road span{display:block;margin-top:5px;color:var(--soft)}
 
 /* Ambulance */
-.amb{background:var(--red);color:var(--white);padding:clamp(56px,7vw,96px) 0}
+.amb{background:var(--red);color:var(--white);padding:max(56px,min(7vw,96px)) 0}
 .amb__grid{display:grid;gap:36px}
 .amb__lead{margin-top:18px;font-size:1.1875rem;max-width:44ch}
-.amb__num{margin:22px 0 18px;font:800 clamp(1.8rem,1.4rem + 1.6vw,2.6rem)/1.05 var(--head)}
+.amb__num{margin:22px 0 18px;font:800 max(1.8rem,min(1.4rem + 1.6vw,2.6rem))/1.05 var(--head)}
 .ready{background:var(--white);color:var(--ink);padding:30px 28px 24px;border-radius:12px;align-self:end}
 .ready ol{counter-reset:n;margin:14px 0}
 .ready li{counter-increment:n;display:grid;grid-template-columns:38px 1fr;align-items:baseline;padding:9px 0 6px;border-top:1px solid #cdd4de;font-weight:700;font-size:1.125rem}
@@ -149,7 +150,7 @@ a:hover .board__sign strong{text-decoration:underline;text-decoration-thickness:
 .ready p{color:var(--soft)}
 
 /* Request slip */
-.plan{background:var(--concrete);padding:clamp(56px,7vw,96px) 0}
+.plan{background:var(--concrete);padding:max(56px,min(7vw,96px)) 0}
 .plan__grid{display:grid;gap:36px}
 .plan__lead{margin-top:14px;font-size:1.1875rem;font-weight:700;color:var(--red-deep)}
 .kinds{display:grid;gap:10px;margin-top:26px}
@@ -184,18 +185,18 @@ a:hover .board__sign strong{text-decoration:underline;text-decoration-thickness:
 .corner__24{font:900 74px var(--head);fill:var(--white)}
 .shops{font:700 25px var(--body);fill:var(--yellow);stroke:var(--deep);stroke-width:8px;paint-order:stroke}
 .corner__sign{background:var(--white);border-radius:12px;padding:34px 30px 30px;outline:4px solid var(--blue);outline-offset:-12px;margin-top:-50px;position:relative}
-.corner__sign h2{font-size:clamp(2.3rem,1.8rem + 1.8vw,3.4rem);color:var(--blue)}
+.corner__sign h2{font-size:max(2.3rem,min(1.8rem + 1.8vw,3.4rem));color:var(--blue)}
 address{font-style:normal;font-weight:700;font-size:1.125rem;margin:14px 0 10px}
 .corner__tel{font:800 2.2rem/1 var(--head);margin:16px 0}
 
-.pay{padding:clamp(56px,7vw,96px) 0}
+.pay{padding:max(56px,min(7vw,96px)) 0}
 .pay__grid{display:grid;gap:30px}
 .pay dl{margin:0}
 .pay dl div{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}
 .photo{display:grid;place-items:center;text-align:center;min-height:200px;padding:24px;background:var(--deeper);color:var(--white);font-weight:700}
 
 .foot{background:var(--blue);color:var(--white);padding:44px 0 120px}
-.foot__big{font:800 clamp(3rem,2rem + 7vw,8rem)/.9 var(--head);margin-bottom:16px}
+.foot__big{font:800 max(3rem,min(2rem + 7vw,8rem))/.9 var(--head);margin-bottom:16px}
 .foot p+p{margin-top:6px}
 
 .dock{position:fixed;top:auto;right:0;bottom:0;left:0;z-index:12;display:grid;grid-template-columns:repeat(3,1fr);background:var(--white);border-top:3px solid var(--ink)}
@@ -221,18 +222,18 @@ address{font-style:normal;font-weight:700;font-size:1.125rem;margin:14px 0 10px}
   .foot{padding-bottom:64px}
   .toast{bottom:28px}
   .head nav{display:flex}
-  .clock__grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:20px 64px;padding-block:14px 22px;align-items:end}
+  .clock__grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:20px 64px;padding-top:14px;padding-bottom:22px;align-items:end}
   .clock__dial{grid-row:1/3;align-self:center}
   .clock__words{grid-column:2}
   .clock__panel{grid-column:2;align-self:start}
-  .clock h1{font-size:clamp(5rem,8.2vw,6.75rem)}
+  .clock h1{font-size:max(5rem,min(8.2vw,6.75rem))}
   .clock__lead{margin-top:10px}.actions{margin-top:16px}
   .depts li{padding:8px 0 5px}
   .any__grid{grid-template-columns:repeat(12,minmax(0,1fr));align-items:end}
   .any img{grid-area:1/1/2/9}
   .any .plate{grid-area:1/8/2/13;margin:0 0 -32px}
   .shelf>img{position:absolute;top:0;right:0;bottom:0;left:0;height:100%;object-fit:cover}
-  .shelf .wrap{padding-block:72px}
+  .shelf .wrap{padding-top:72px;padding-bottom:72px}
   .shelf .plate{position:relative;margin:0;width:min(400px,100%)}
   .ahead__grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px}
   .road{grid-template-columns:repeat(5,minmax(0,1fr));padding:0 0 92px;gap:20px}
@@ -252,4 +253,25 @@ address{font-style:normal;font-weight:700;font-size:1.125rem;margin:14px 0 10px}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{transition:none!important}
+}
+
+/* Older phones only (iPhones before iOS 14.5, Chrome before 87). Newer browsers skip this block.
+   They ignore the gap between things in a row, so margins do that job. Chrome 84 to 86 does not ignore it, so it is switched off. */
+@supports not (inset:0){
+  /* iPhones ignore scroll-padding when they jump to a heading, so the bar must not stay on top of it. */
+  .head{position:static}
+  .head nav,.actions,.jump{gap:0}
+  .head nav a+a{margin-left:6px}
+  .actions{margin:10px -12px 0 0}
+  .actions>*{margin:12px 12px 0 0}
+  .jump{margin-right:-20px}
+  .jump a{margin-right:24px}
+  /* Chrome before 86 cannot lay out a fieldset as a grid, so the choices are stacked, or side by side like words on a tablet. */
+  .kinds{display:block;margin-bottom:-10px}
+  .kinds label{margin-bottom:10px}
+  @media (min-width:640px){
+    .kinds{margin-right:-16px}
+    .kinds label{display:inline-grid;width:calc(50% - 16px);margin-right:10px}
+  }
+  @media (min-width:940px){.actions{margin-top:4px}}
 }

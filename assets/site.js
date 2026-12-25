@@ -4,6 +4,8 @@ const PHARMACY = { open: 8 * 60, close: 20 * 60 };
 const DIAL_CENTRE = 220;
 const TOAST_MS = 3500;
 const TOUCH_SLOP = 10; // px a finger must move sideways before it turns the dial
+// The smallest possible WebP picture, used only to ask the browser whether it can open one.
+const TINY_WEBP = 'data:image/webp;base64,UklGRiIAAABXRUJQVlA4IBYAAAAwAQCdASoBAAEADsD+JaQAA3AAAAAA';
 
 const $ = (id) => document.getElementById(id);
 const clock = (min) => `${String(Math.floor(min / 60)).padStart(2, '0')}:${String(min % 60).padStart(2, '0')}`;
@@ -11,7 +13,8 @@ const clock = (min) => `${String(Math.floor(min / 60)).padStart(2, '0')}:${Strin
 let followingNow = true;
 
 function harareNow() {
-  const parts = new Intl.DateTimeFormat('en-CA', {
+  // iPhones before iOS 13 ignore hourCycle, so the language has to be one that counts to 24 by itself.
+  const parts = new Intl.DateTimeFormat('en-GB', {
     timeZone: 'Africa/Harare', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
   }).formatToParts(new Date());
   const get = (type) => parts.find((p) => p.type === type).value;
@@ -93,6 +96,7 @@ function setUpDial() {
     if (turning) turnTo(event);
   });
   dial.addEventListener('pointerup', turnTo);
+  dial.addEventListener('click', turnTo); // iPhones before iOS 13 send no pointer events, only this
   $('hour').addEventListener('input', () => chooseHour(Number($('hour').value)));
   $('now').addEventListener('click', () => {
     showNow();
@@ -151,6 +155,15 @@ function setUpRequest() {
   });
 }
 
+// iPhones that stopped at iOS 12 or 13 cannot open WebP, so every photo has a JPG twin for them.
+function setUpPhotos() {
+  const test = new Image();
+  test.onerror = () => document.querySelectorAll('img[src$=".webp"]').forEach((photo) => {
+    photo.src = photo.src.replace('.webp', '.jpg');
+  });
+  test.src = TINY_WEBP;
+}
+
 function setUpDemoButtons() {
   const messages = {
     call: 'Demo only. No call was made. On the finished site, this rings the clinic.',
@@ -163,6 +176,7 @@ function setUpDemoButtons() {
 }
 
 // One script serves all three pages: the dial is on the home page, the visit request on the visit page.
+setUpPhotos();
 setUpDemoButtons();
 if ($('dial')) {
   drawTicks();

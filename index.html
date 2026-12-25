@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en-ZW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="format-detection" content="telephone=no">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'">
+<title>Health 24 Medical Center, Waterfalls: open at any hour (design concept)</title>
+<meta name="description" content="A design concept for Health 24 Medical Center, Fifth Avenue and Masotsha Ndhlovu Way, Harare. Not the official website.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Health 24 Medical Center: open at any hour">
+<meta property="og:description" content="A website design concept by Brandon Sande. Not the official website.">
+<meta property="og:url" content="https://0718083803.github.io/health-24/">
+<meta property="og:image" content="https://0718083803.github.io/health-24/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A 24-hour dial beside the words Any hour. We are open.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#123f8f">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<aside class="concept" aria-label="About this page">Design concept by Brandon Sande. Not the official website.</aside>
+
+<header class="head">
+  <div class="wrap head__row">
+    <a class="head__name" href="index.html">Health 24 Medical Center</a>
+    <nav aria-label="Main">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="services.html">What we offer</a>
+      <a href="visit.html">Plan a visit</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="clock" aria-labelledby="clock-title">
+    <div class="wrap clock__grid">
+      <div class="clock__words">
+        <h1 id="clock-title"><span id="clock-hour">Any hour.</span> <span id="clock-open">We are open.</span></h1>
+        <p class="clock__lead">At Fifth Avenue and Masotsha Ndhlovu Way, day and night.</p>
+        <div class="actions">
+          <button class="btn btn--red" type="button" data-demo="call">Call 078 328 4901</button>
+          <a class="btn btn--line clock__gate" href="visit.html#corner">Find the gate</a>
+        </div>
+      </div>
+      <div class="clock__dial">
+        <svg id="dial" viewBox="0 0 440 440" aria-hidden="true">
+          <circle cx="220" cy="220" r="212" class="dial__face"/>
+          <path class="dial__night" d="M12 220A208 208 0 0 1 428 220Z"/>
+          <g id="dial-ticks"></g>
+          <circle class="ring ring--care" cx="220" cy="220" r="158"/>
+          <circle class="ring ring--amb" cx="220" cy="220" r="134"/>
+          <circle class="ring ring--lab" cx="220" cy="220" r="110"/>
+          <circle class="ring ring--off" cx="220" cy="220" r="86"/>
+          <path class="ring ring--pharm" d="M294.48 263A86 86 0 0 1 145.52 177"/>
+          <g id="dial-hand"><path d="M220 160V38" class="hand"/><circle cx="220" cy="38" r="15" class="hand__grip"/></g>
+          <circle cx="220" cy="220" r="62" class="dial__hub"/>
+          <text id="dial-time" x="220" y="236" text-anchor="middle">24:00</text>
+        </svg>
+      </div>
+      <div class="clock__panel">
+        <div class="turn">
+          <label for="hour">Turn the clock</label>
+          <button type="button" class="turn__now" id="now">Back to now</button>
+          <input type="range" id="hour" min="0" max="1425" step="15" value="0">
+        </div>
+        <ul class="depts" id="depts">
+          <li data-dept="care"><i class="key key--care" aria-hidden="true"></i><span>Emergencies and doctors</span><b>Open 24 hours</b></li>
+          <li data-dept="amb"><i class="key key--amb" aria-hidden="true"></i><span>Ambulance</span><b>Open 24 hours</b></li>
+          <li data-dept="lab"><i class="key key--lab" aria-hidden="true"></i><span>Laboratory</span><b>Open 24 hours</b></li>
+          <li data-dept="pharm"><i class="key key--pharm" aria-hidden="true"></i><span>Pharmacy</span><b>08:00 to 20:00</b></li>
+        </ul>
+        <p class="clock__note">Department hours come from search results about the clinic’s own website. <span class="tbc">[Clinic to confirm]</span></p>
+      </div>
+    </div>
+    <p class="strip"><span class="wrap">Open 24 hours, 7 days a week</span></p>
+  </section>
+  <div class="fence" aria-hidden="true"></div>
+
+  <section class="services" aria-labelledby="boards-title">
+    <div class="wrap">
+      <h2 id="boards-title">Come now, or come when it suits you</h2>
+      <ul class="boards">
+        <li class="board board--blue"><a href="services.html#doctors"><img src="assets/photos/doctors.webp" width="1100" height="733" loading="lazy" alt="Two clinicians, one in blue scrubs and one in a white coat"><span class="board__sign"><strong>See a doctor</strong><span>Any hour</span></span></a></li>
+        <li class="board"><a href="services.html#tests"><img src="assets/photos/laboratory.webp" width="1000" height="667" loading="lazy" alt="A gloved hand holding a rack of sample tubes"><span class="board__sign"><strong>Tests on site</strong><span>Laboratory, X-ray, ultrasound</span></span></a></li>
+        <li class="board board--yellow"><a href="services.html#pharmacy"><img src="assets/photos/pharmacy.webp" width="1100" height="733" loading="lazy" alt="Shelves of medicine containers in a pharmacy"><span class="board__sign"><strong>Pharmacy</strong><span>8 to 8</span></span></a></li>
+      </ul>
+      <p class="source">From search results about the clinic’s own website. <span class="tbc">[Clinic to confirm each service and its hours]</span></p>
+    </div>
+  </section>
+
+  <section class="amb" aria-labelledby="amb-title">
+    <div class="wrap amb__grid">
+      <div>
+        <h2 id="amb-title">Our own ambulance service, at the same address</h2>
+        <p class="amb__lead">Health 24 Emergency Ambulance Services is registered with the Health Professions Authority.</p>
+        <p class="amb__num">Ambulance line: <span class="tbc">[Clinic to confirm]</span></p>
+        <button class="btn btn--white" type="button" data-demo="ambulance">Call the ambulance</button>
+      </div>
+      <div class="ready">
+        <h3>Have this ready when you call</h3>
+        <ol>
+          <li>Your street and suburb</li>
+          <li>The nearest shop, school or church</li>
+          <li>A number that will stay on</li>
+        </ol>
+        <p>Suggested wording. <span class="tbc">[Clinic to confirm]</span></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="fence" aria-hidden="true"></div>
+<footer class="foot">
+  <div class="wrap">
+    <p class="foot__big">Health 24 Medical Center</p>
+    <p>190 Fifth Avenue and Masotsha Ndhlovu Way, Harare. +263 78 328 4901</p>
+    <p>24-hour opening, access and card details come from the clinic’s Google listing, checked on 25 December 2026.</p>
+    <p>Photos are free stock images from Unsplash. They do not show this clinic, its staff or its patients.</p>
+  </div>
+</footer>
+
+<nav class="dock" aria-label="Quick links">
+  <button type="button" data-demo="call">Call</button>
+  <a href="services.html">What we offer</a>
+  <a href="visit.html">Plan a visit</a>
+</nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="assets/site.js"></script>
+</body>
+</html>

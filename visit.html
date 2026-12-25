@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en-ZW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="format-detection" content="telephone=no">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'">
+<title>Plan a visit: Health 24 Medical Center (design concept)</title>
+<meta name="description" content="Plan a visit to Health 24 Medical Center and find the gate. A design concept, not the official website.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Plan a visit: Health 24 Medical Center">
+<meta property="og:description" content="A website design concept by Brandon Sande. Not the official website.">
+<meta property="og:url" content="https://0718083803.github.io/health-24/visit.html">
+<meta property="og:image" content="https://0718083803.github.io/health-24/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A 24-hour dial beside the words Any hour. We are open.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#123f8f">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<aside class="concept" aria-label="About this page">Design concept by Brandon Sande. Not the official website.</aside>
+
+<header class="head">
+  <div class="wrap head__row">
+    <a class="head__name" href="index.html">Health 24 Medical Center</a>
+    <nav aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="services.html">What we offer</a>
+      <a href="visit.html" aria-current="page">Plan a visit</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="plan" aria-labelledby="plan-title">
+    <div class="wrap plan__grid">
+      <form id="request" autocomplete="off" novalidate>
+        <h1 class="h2" id="plan-title">Book the visits that can be planned</h1>
+        <p class="plan__lead">Emergencies do not need a booking. <span class="tbc">[Clinic to confirm]</span></p>
+        <fieldset class="kinds">
+          <legend>What do you need?</legend>
+          <label><input type="radio" name="kind" value="Driver fitness check" checked><span>Driver fitness check</span></label>
+          <label><input type="radio" name="kind" value="Travel vaccines"><span>Travel vaccines</span></label>
+          <label><input type="radio" name="kind" value="X-ray or ultrasound"><span>X-ray or ultrasound</span></label>
+          <label><input type="radio" name="kind" value="Services for companies"><span>Services for companies</span></label>
+        </fieldset>
+        <div class="staff" id="staff" hidden>
+          <label for="count">How many people?</label>
+          <output id="count-out" for="count">10 people</output>
+          <input type="range" id="count" min="2" max="60" value="10">
+        </div>
+        <div class="fields">
+          <div><label for="date">Date</label><input type="date" id="date"></div>
+          <div><label for="at">Arrival time</label><select id="at"></select></div>
+        </div>
+        <p class="error" id="date-error" role="alert"></p>
+        <p>Bookable services and times: <span class="tbc">[Clinic to confirm]</span></p>
+      </form>
+      <div class="slip" aria-labelledby="slip-title">
+        <h2 class="h3" id="slip-title">Visit request</h2>
+        <dl>
+          <div><dt>For</dt><dd id="slip-kind">Driver fitness check</dd></div>
+          <div><dt>People</dt><dd id="slip-count">1</dd></div>
+          <div><dt>Date</dt><dd id="slip-date">Choose a date</dd></div>
+          <div><dt>Arriving</dt><dd id="slip-at">08:00</dd></div>
+          <div><dt>Price</dt><dd><span class="tbc">[Clinic to confirm]</span></dd></div>
+          <div><dt>WhatsApp</dt><dd><span class="tbc">[Clinic to confirm]</span></dd></div>
+        </dl>
+        <button class="btn btn--red" type="button" id="send">Request this visit</button>
+        <button class="btn btn--ink" type="button" data-demo="whatsapp">Ask on WhatsApp</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="corner" id="corner" aria-labelledby="corner-title">
+    <svg class="corner__map" viewBox="0 0 1280 620" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Sketch map: the clinic is on the corner of Fifth Avenue and Masotsha Ndhlovu Way. Cheviot Shops are one block along at Fourth Avenue. Milford Road runs to the north and Parkway Road to the south.">
+      <rect width="1280" height="620" fill="#0b2a63"/>
+      <g fill="none" stroke="#2b5aae" stroke-width="22"><path d="M-20 20 1300 220"/><path d="M-20 420 1300 630"/><path d="M1010-20 850 640"/><path d="M1260-20 1110 640"/></g>
+      <path d="M720-20 560 640" fill="none" stroke="#fff" stroke-width="26"/>
+      <path d="M-20 236 1300 446" fill="none" stroke="#fff" stroke-width="46"/>
+      <path d="M-20 236 1300 446" fill="none" stroke="#123f8f" stroke-width="3" stroke-dasharray="26 20"/>
+      <g class="corner__names"><text transform="translate(706 362) rotate(9)">Masotsha Ndhlovu Way</text><text transform="translate(599 518) rotate(-76)" class="plain">Fifth Ave</text><text transform="translate(985 162) rotate(-76)" class="dim">Fourth Ave</text><text transform="translate(770 124) rotate(9)" class="dim">Milford Rd</text><text transform="translate(690 541) rotate(9)" class="dim far">Parkway Rd</text></g>
+      <g transform="translate(878 434)"><rect x="-24" y="-14" width="48" height="30" fill="#f2d13a"/><text x="-24" y="48" class="shops">Cheviot Shops</text></g>
+      <g transform="translate(655 316)"><rect x="-44" y="-122" width="88" height="88" rx="8" fill="#c81e2a" stroke="#fff" stroke-width="5"/><text y="-54" text-anchor="middle" class="corner__24">24</text><path d="M-5-34h10V0H-5Z" fill="#fff"/></g>
+    </svg>
+    <div class="wrap">
+      <div class="corner__sign">
+        <h2 id="corner-title">On the corner of Fifth and Masotsha Ndhlovu</h2>
+        <address>190 Fifth Avenue and Masotsha Ndhlovu Way, Parktown, Waterfalls, Harare</address>
+        <p>One block from Cheviot Shops. Look for the red strip on the sign.</p>
+        <p class="corner__tel">+263 78 328 4901</p>
+        <a class="btn btn--red" href="https://www.google.com/maps/search/?api=1&amp;query=Health+24+Medical+Center+Masotsha+Ndhlovu+Way+Harare" target="_blank" rel="noopener noreferrer">Get directions</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="gate" aria-labelledby="gate-title">
+    <div class="wrap"><h2 id="gate-title">What is waiting past the gate</h2></div>
+    <ol class="road wrap">
+      <li><strong>Free car park</strong><span>Wheelchair-accessible</span></li>
+      <li><strong>Entrance</strong><span>Wheelchair-accessible</span></li>
+      <li><strong>Seating</strong><span>Wheelchair-accessible</span></li>
+      <li><strong>Nursing room</strong><span>For mothers and babies</span></li>
+      <li><strong>Toilet</strong><span>Wheelchair-accessible</span></li>
+    </ol>
+  </section>
+
+  <section class="pay" aria-labelledby="pay-title">
+    <div class="wrap pay__grid">
+      <h2 id="pay-title">Credit and debit cards accepted</h2>
+      <dl>
+        <div><dt>Prices</dt><dd><span class="tbc">[Clinic to confirm]</span></dd></div>
+        <div><dt>Ultramed Health</dt><dd>This address is on its 2024 provider list. <span class="tbc">[Clinic to confirm]</span></dd></div>
+        <div><dt>Other medical aids</dt><dd><span class="tbc">[Clinic to confirm]</span></dd></div>
+        <div><dt>Mobile money and cash</dt><dd><span class="tbc">[Clinic to confirm]</span></dd></div>
+      </dl>
+      <p class="photo">[Your front gate photo here, taken at night]</p>
+    </div>
+  </section>
+</main>
+
+<div class="fence" aria-hidden="true"></div>
+<footer class="foot">
+  <div class="wrap">
+    <p class="foot__big">Health 24 Medical Center</p>
+    <p>190 Fifth Avenue and Masotsha Ndhlovu Way, Harare. +263 78 328 4901</p>
+    <p>24-hour opening, access and card details come from the clinic’s Google listing, checked on 25 December 2026.</p>
+    <p>Photos are free stock images from Unsplash. They do not show this clinic, its staff or its patients.</p>
+  </div>
+</footer>
+
+<nav class="dock" aria-label="Quick links">
+  <button type="button" data-demo="call">Call</button>
+  <a href="services.html">What we offer</a>
+  <a href="visit.html" aria-current="page">Plan a visit</a>
+</nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="assets/site.js"></script>
+</body>
+</html>
